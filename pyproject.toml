@@ -1,0 +1,31 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "copresence"
+version = "0.1.0"
+description = "Associative memory for event streams: link moments by co-presence (what was there), not just similarity (what it resembles)."
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.10"
+authors = [{ name = "Illia Hladkyi" }]
+keywords = ["memory", "associative", "recall", "agents", "context", "spreading-activation"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+[project.optional-dependencies]
+embeddings = ["sentence-transformers>=2.2"]
+
+[project.scripts]
+copresence = "copresence.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/myfjin/copresence"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/copresence"]
