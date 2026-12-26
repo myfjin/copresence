@@ -42,9 +42,10 @@ def test_linker_scales_and_presence(tmp_path):
 def test_decay_dormancy_never_death(tmp_path):
     store = Store(tmp_path / "layers")
     events = make_events()
-    assert store.decayed(1.0, ref(events[0])) == DORMANT_FLOOR   # old → floor
-    assert store.decayed(1.0, ref(events[2])) > 0.5              # fresh → alive
-    assert store.decayed(0.4, "day:2026-07-01") == 0.4           # hubs don't decay
+    now = T0.replace(day=5)                      # fixed, so the test does not age
+    assert store.decayed(1.0, ref(events[0]), now) == DORMANT_FLOOR   # old → floor
+    assert store.decayed(1.0, ref(events[2]), now) > 0.5              # fresh → alive
+    assert store.decayed(0.4, "day:2026-07-01", now) == 0.4           # hubs don't decay
 
 
 def test_cascade_day_boundary_and_resurrection(tmp_path):
